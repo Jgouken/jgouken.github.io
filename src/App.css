@@ -76,7 +76,7 @@ html {
 .tapScreen {
     position: absolute;
     text-align: center;
-    top: 5vh;
+    top: 10vh;
     left: 50%;
     width: 100%;
     transform: translateX(-50%);
@@ -125,7 +125,7 @@ html {
     -webkit-appearance: none;
     background: transparent;
     border-top: 10px solid rgba(255, 255, 255, 0.08);
-    color: #fff;
+    color: #cccccc;
     padding: 1rem;
     cursor: pointer;
     font-size: clamp(0.9rem, 2vw, 4rem);
@@ -135,12 +135,14 @@ html {
     transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
     text-decoration: none;
     font-family: 'Pixel-Font';
+    transition: all 0.25s ease-in-out;
 }
 
 .tab:hover {
     transform: translateY(-2px);
     background: rgba(255, 255, 255, 0.1);
     box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+    color: #fff;
 }
 
 .fullbody {

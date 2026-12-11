@@ -50,7 +50,7 @@
     min-width: 260px;
     padding: 5rem;
     background: rgba(0, 0, 0, 0.822);
-    
+
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -84,7 +84,6 @@
 }
 
 .music-player-bar {
-    width: min(100%, 820px);
     margin: 0 auto;
     display: grid;
     grid-template-columns: auto minmax(280px, 1fr) auto;
@@ -120,7 +119,6 @@
 
 .seek-bar {
     width: 100%;
-    max-width: 560px;
     appearance: none;
     height: 0.9rem;
     background: linear-gradient(90deg, rgb(255, 119, 119) 0%, rgb(255, 60, 0) 0%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.15) 100%);
@@ -132,7 +130,6 @@
     appearance: none;
     width: 1rem;
     height: 1rem;
-    background: rgb(255, 60, 0);
     cursor: pointer;
 }
 
@@ -140,8 +137,26 @@
     display: flex;
     scroll-snap-type: x mandatory;
     gap: 2rem;
+    overflow-x: auto;
+    padding-bottom: 12px;
     scrollbar-width: thin;
-    overflow-x: scroll;
+    scrollbar-color: #555 #181818;
+}
+
+.media-select::-webkit-scrollbar {
+    height: 8px;
+}
+
+.media-select::-webkit-scrollbar-track {
+    background: #181818;
+}
+
+.media-select::-webkit-scrollbar-thumb {
+    background: #555;
+}
+
+.media-select::-webkit-scrollbar-thumb:hover {
+    background: #777;
 }
 
 .music-option {
