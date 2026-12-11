@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import './Music.css'
 
 const musicTracks = [
     {
@@ -6,7 +7,40 @@ const musicTracks = [
         artist: 'Jgouken',
         desc: 'A textured, lo-fi beat for the opening track.',
         src: '/audio/splintered.mp3',
-        bg: 'linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("/images/jam.png")',
+        bg: 'linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("/images/jgmp3bg.png")',
+        fg: 'linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("/images/jgmp3bg.png")'
+    },
+    {
+        title: 'TBG Future',
+        artist: 'Jgouken',
+        desc: 'A textured, lo-fi beat for the opening track.',
+        src: '/audio/TBG Future.mp3',
+        bg: 'linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("/images/jgmp3bg.png")',
+        fg: 'linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("/images/jgmp3bg.png")'
+    },
+    {
+        title: 'TBG OST',
+        artist: 'Jgouken',
+        desc: 'A textured, lo-fi beat for the opening track.',
+        src: '/audio/TBG OST.mp3',
+        bg: 'linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("/images/jgmp3bg.png")',
+        fg: 'linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("/images/jgmp3bg.png")'
+    },
+    {
+        title: 'Triage Reborn',
+        artist: 'Jgouken',
+        desc: 'A textured, lo-fi beat for the opening track.',
+        src: '/audio/Triage Reborn.mp3',
+        bg: 'linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("/images/jgmp3bg.png")',
+        fg: 'linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("/images/jgmp3bg.png")'
+    },
+    {
+        title: 'Wii Sports',
+        artist: 'Jgouken',
+        desc: 'A textured, lo-fi beat for the opening track.',
+        src: '/audio/WiiSports.mp3',
+        bg: 'linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("/images/jgmp3bg.png")',
+        fg: 'linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("/images/jgmp3bg.png")'
     },
 ]
 
@@ -24,6 +58,8 @@ export default function Music() {
     const analyserRef = useRef(null)
     const isUserSeekingRef = useRef(false)
     const wasPlayingDuringSeekRef = useRef(false)
+    const shouldAutoPlayRef = useRef(false)
+    const playRequestRef = useRef(0)
 
     const [currentIndex, setCurrentIndex] = useState(0)
     const [isPlaying, setIsPlaying] = useState(false)
@@ -33,6 +69,11 @@ export default function Music() {
     const [playbackError, setPlaybackError] = useState('')
 
     const track = musicTracks[currentIndex]
+
+    const syncPlaybackState = (audio = audioRef.current) => {
+        if (!audio) return
+        setIsPlaying(!audio.paused && !audio.ended)
+    }
 
     useEffect(() => {
         const canvas = canvasRef.current
@@ -93,61 +134,93 @@ export default function Music() {
         }
     }, [])
 
-    const changeTrack = (offset, autoPlay = !audioRef.current?.paused) => {
-        const nextIndex = (currentIndex + offset + musicTracks.length) % musicTracks.length
-        const nextTrack = musicTracks[nextIndex]
+    const ensureAudioContext = () => {
+        const AudioContextConstructor = window.AudioContext || window.webkitAudioContext
+        if (!AudioContextConstructor) {
+            throw new Error('Web Audio is not supported by this browser.')
+        }
+
+        if (!audioContextRef.current) {
+            const audio = audioRef.current
+            if (!audio) return null
+
+            const audioContext = new AudioContextConstructor()
+            const source = audioContext.createMediaElementSource(audio)
+            const analyser = audioContext.createAnalyser()
+            analyser.fftSize = 2048
+            source.connect(analyser)
+            analyser.connect(audioContext.destination)
+            audioContextRef.current = audioContext
+            analyserRef.current = analyser
+        }
+
+        return audioContextRef.current
+    }
+
+    const playCurrentAudio = async () => {
+        const audio = audioRef.current
+        if (!audio) return
+
+        const requestId = ++playRequestRef.current
+        try {
+            const audioContext = ensureAudioContext()
+            if (!audioContext) return
+            if (audioContext.state === 'suspended') {
+                await audioContext.resume()
+            }
+            if (requestId !== playRequestRef.current) return
+
+            await audio.play()
+            if (requestId === playRequestRef.current) {
+                setPlaybackError('')
+                syncPlaybackState(audio)
+            }
+        } catch (error) {
+            if (requestId !== playRequestRef.current || error?.name === 'AbortError') return
+            setPlaybackError('Unable to play this track.')
+            syncPlaybackState(audio)
+        }
+    }
+
+    const selectTrack = (songIndex, autoPlay = true) => {
+        if (songIndex === currentIndex) {
+            if (autoPlay && !shouldAutoPlayRef.current) void playCurrentAudio()
+            return
+        }
+
         const audio = audioRef.current
 
-        setCurrentIndex(nextIndex)
+        playRequestRef.current += 1
+        shouldAutoPlayRef.current = autoPlay
+        audio?.pause()
+        setCurrentIndex(songIndex)
+        setIsPlaying(false)
         setCurrentTime(0)
         setDuration(0)
         setSeekValue(0)
         setPlaybackError('')
-
-        if (!audio) return
-        audio.pause()
-        audio.src = nextTrack.src
-        audio.load()
-
-        if (autoPlay) {
-            audio.play().catch(() => {
-                setPlaybackError('Unable to play this track.')
-            })
-        }
     }
 
-    const togglePlay = async () => {
+    const playIndex = (songIndex) => selectTrack(songIndex, true)
+
+    const changeTrack = (offset, autoPlay = !audioRef.current?.paused) => {
+        const nextIndex = (currentIndex + offset + musicTracks.length) % musicTracks.length
+        selectTrack(nextIndex, autoPlay)
+    }
+
+    const togglePlay = () => {
         const audio = audioRef.current
         if (!audio) return
 
         if (audio.paused) {
-            try {
-                const AudioContextConstructor = window.AudioContext || window.webkitAudioContext
-                if (!AudioContextConstructor) {
-                    throw new Error('Web Audio is not supported by this browser.')
-                }
-
-                if (!audioContextRef.current) {
-                    const audioContext = new AudioContextConstructor()
-                    const source = audioContext.createMediaElementSource(audio)
-                    const analyser = audioContext.createAnalyser()
-                    analyser.fftSize = 2048
-                    source.connect(analyser)
-                    analyser.connect(audioContext.destination)
-                    audioContextRef.current = audioContext
-                    analyserRef.current = analyser
-                }
-
-                if (audioContextRef.current.state === 'suspended') {
-                    await audioContextRef.current.resume()
-                }
-                await audio.play()
-                setPlaybackError('')
-            } catch {
-                setPlaybackError('Unable to play this track.')
-            }
+            if (shouldAutoPlayRef.current) return
+            shouldAutoPlayRef.current = false
+            void playCurrentAudio()
         } else {
+            playRequestRef.current += 1
+            shouldAutoPlayRef.current = false
             audio.pause()
+            syncPlaybackState(audio)
         }
     }
 
@@ -158,7 +231,10 @@ export default function Music() {
         if (!isUserSeekingRef.current) {
             wasPlayingDuringSeekRef.current = !audio.paused
             isUserSeekingRef.current = true
-            if (!audio.paused) audio.pause()
+            if (!audio.paused) {
+                audio.pause()
+                syncPlaybackState(audio)
+            }
         }
 
         setSeekValue(Number(event.target.value))
@@ -174,9 +250,8 @@ export default function Music() {
         isUserSeekingRef.current = false
 
         if (wasPlayingDuringSeekRef.current) {
-            audio.play().catch(() => {
-                setPlaybackError('Unable to play this track.')
-            })
+            shouldAutoPlayRef.current = false
+            void playCurrentAudio()
         }
         wasPlayingDuringSeekRef.current = false
     }
@@ -196,29 +271,26 @@ export default function Music() {
                     >
                         How about a little music?
                     </div>
+                    <div className="media-select" role="listbox" aria-label="Choose a song">
+                        {musicTracks.map((song, index) => (
+                            <div
+                                className="music-option"
+                                key={song.src}
+                                style={{ backgroundImage: song.fg }}
+                                onClick={() => playIndex(index)}
+                            >
+                                {song.title}
+                                <br />
+                                <p className="track-badge">{song.artist}</p>
+                            </div>
+                        ))}
+                    </div>
                     <div className="portfolio-carousel">
-                        <button
-                            className="carousel-nav prev"
-                            id="prevTrack"
-                            aria-label="Previous track"
-                            onClick={() => changeTrack(-1)}
-                        >
-                            ◄
-                        </button>
-                        <div className="carousel-card">
-                            <div className="track-badge" id="trackBadge">TRACK {currentIndex + 1}</div>
+                        <div className="carousel-card" style={{ backgroundImage: track.fg }}>
                             <h3 id="trackTitle">{track.title}</h3>
-                            <p id="trackArtist">{track.artist}</p>
-                            <p id="trackDesc">&quot;{track.desc}&quot;</p>
+                            <p className="track-badge">{track.artist}</p>
+                            <p id="trackDesc">{track.desc}</p>
                         </div>
-                        <button
-                            className="carousel-nav next"
-                            id="nextTrack"
-                            aria-label="Next track"
-                            onClick={() => changeTrack(1)}
-                        >
-                            ►
-                        </button>
                     </div>
                     <div className="music-player-container">
                         <div className={`music-player-bar${isPlaying ? ' playing' : ''}`} id="musicPlayerBar">
@@ -237,7 +309,7 @@ export default function Music() {
                                 onInput={handleSeekInput}
                                 onChange={handleSeekChange}
                                 style={{
-                                    background: `linear-gradient(90deg, rgb(255, 51, 0), rgb(255, 136, 0) ${seekValue}%, rgba(255,255,255,0.15) ${seekValue}%, rgba(255,255,255,0.15) 100%)`,
+                                    backgroundImage: `linear-gradient(90deg, rgb(255, 51, 0), rgb(255, 136, 0) ${seekValue}%, rgba(255,255,255,0.15) ${seekValue}%, rgba(255,255,255,0.15) 100%)`,
                                 }}
                             />
                             <div className="player-time" id="playerTime">
@@ -260,10 +332,28 @@ export default function Music() {
                             setSeekValue((audio.currentTime / audio.duration) * 100)
                         }
                     }}
-                    onPlay={() => setIsPlaying(true)}
-                    onPause={() => setIsPlaying(false)}
-                    onEnded={() => changeTrack(1, true)}
-                    onError={() => setPlaybackError('Could not load this audio track.')}
+                    onCanPlay={(event) => {
+                        const audio = event.currentTarget
+                        const expectedSource = new URL(track.src, document.baseURI).href
+                        if (!shouldAutoPlayRef.current || audio.currentSrc !== expectedSource) return
+
+                        shouldAutoPlayRef.current = false
+                        void playCurrentAudio()
+                    }}
+                    onPlay={(event) => syncPlaybackState(event.currentTarget)}
+                    onPlaying={(event) => syncPlaybackState(event.currentTarget)}
+                    onPause={(event) => syncPlaybackState(event.currentTarget)}
+                    onEnded={(event) => {
+                        syncPlaybackState(event.currentTarget)
+                        changeTrack(1, true)
+                    }}
+                    onEmptied={(event) => syncPlaybackState(event.currentTarget)}
+                    onError={(event) => {
+                        syncPlaybackState(event.currentTarget)
+                        if (event.currentTarget.error?.code !== 1) {
+                            setPlaybackError('Could not load this audio track.')
+                        }
+                    }}
                 />
             </div>
         </>

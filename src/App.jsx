@@ -167,6 +167,7 @@ function App() {
             src="/images/arrow.png"
             alt=""
             key={index}
+            draggable="false"
           />
         ))}
       </div>
@@ -178,18 +179,13 @@ function App() {
 
       <div className="full-width-tabs">
         <div className="tabs-grid">
-          <a className="tab" href="#musicPortfolio">Description</a>
+          <a className="tab" href="#musicPortfolio">About Me</a>
           <a className="tab" href="#musicPortfolio">Resume</a>
-          <a className="tab" href="#musicPortfolio">Programs</a>
-          <a className="tab" href="#musicPortfolio">Music</a>
-          <a className="tab" href="#musicPortfolio">Games</a>
+          <a className="tab" href="#musicPortfolio">Projects</a>
         </div>
       </div>
 
       <div className="fullbody">
-        <div className="description">
-          <p>Site under construction!</p>
-        </div>
         <Music />
       </div>
     </>
