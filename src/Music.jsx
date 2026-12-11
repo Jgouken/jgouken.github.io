@@ -1,46 +1,70 @@
 import { useEffect, useRef, useState } from 'react'
 import './Music.css'
 
+const assetFiles = import.meta.glob('../{audio,images}/**/*', {
+    eager: true,
+    import: 'default',
+    query: '?url',
+})
+
+function getAudioURL(filename) {
+    const path = `../audio/${filename}`
+    const url = assetFiles[path]
+    if (typeof url !== 'string') {
+        throw new Error(`Audio file not found: ${path}`)
+    }
+    return url
+}
+
+function getImageUrl(filename) {
+    const path = `../images/${filename}`
+    const url = assetFiles[path]
+    if (typeof url !== 'string') {
+        throw new Error(`Image file not found: ${path}`)
+    }
+    return url
+}
+
 const musicTracks = [
     {
         title: 'Splintered',
         artist: 'Jgouken',
         desc: 'A textured, lo-fi beat for the opening track.',
-        src: '/audio/splintered.mp3',
-        bg: 'linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("/images/jgmp3bg.png")',
-        fg: 'linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("/images/jgmp3bg.png")'
+        src: getAudioURL('splintered.mp3'),
+        bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3bg.png')}")`
     },
     {
         title: 'TBG Future',
         artist: 'Jgouken',
         desc: 'A textured, lo-fi beat for the opening track.',
-        src: '/audio/TBG Future.mp3',
-        bg: 'linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("/images/jgmp3bg.png")',
-        fg: 'linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("/images/jgmp3bg.png")'
+        src: getAudioURL('TBG Future.mp3'),
+        bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3bg.png')}")`
     },
     {
         title: 'TBG OST',
         artist: 'Jgouken',
         desc: 'A textured, lo-fi beat for the opening track.',
-        src: '/audio/TBG OST.mp3',
-        bg: 'linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("/images/jgmp3bg.png")',
-        fg: 'linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("/images/jgmp3bg.png")'
+        src: getAudioURL('TBG OST.mp3'),
+        bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3bg.png')}")`
     },
     {
         title: 'Triage Reborn',
         artist: 'Jgouken',
         desc: 'A textured, lo-fi beat for the opening track.',
-        src: '/audio/Triage Reborn.mp3',
-        bg: 'linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("/images/jgmp3bg.png")',
-        fg: 'linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("/images/jgmp3bg.png")'
+        src: getAudioURL('Triage Reborn.mp3'),
+        bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3bg.png')}")`
     },
     {
         title: 'Wii Sports',
         artist: 'Jgouken',
         desc: 'A textured, lo-fi beat for the opening track.',
-        src: '/audio/WiiSports.mp3',
-        bg: 'linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("/images/jgmp3bg.png")',
-        fg: 'linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("/images/jgmp3bg.png")'
+        src: getAudioURL('WiiSports.mp3'),
+        bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3bg.png')}")`
     },
 ]
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import './App.css'
 import Music from './Music.jsx'
+import arrowImage from '../images/arrow.png'
 
 function getGreeting() {
   const hour = new Date().getHours()
@@ -164,7 +165,7 @@ function App() {
           <img
             className="arrow"
             id={`arrow${index + 1}`}
-            src="/images/arrow.png"
+            src={arrowImage}
             alt=""
             key={index}
             draggable="false"
