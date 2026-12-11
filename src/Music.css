@@ -163,6 +163,7 @@
     padding: 2rem;
     aspect-ratio: 1 / 1;
     font-family: 'Pixel-Font';
+    width: 7rem;
     flex-shrink: 0;
     background-size: cover;
     background-position: center center;

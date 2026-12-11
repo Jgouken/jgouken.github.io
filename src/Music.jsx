@@ -59,7 +59,7 @@ const musicTracks = [
         fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3bg.png')}")`
     },
     {
-        title: 'Wii Sports',
+        title: 'Wii Sports Announcer Remix',
         artist: 'Jgouken',
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('WiiSports.mp3'),
