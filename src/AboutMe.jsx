@@ -1,4 +1,5 @@
 import './AboutMe.css'
+import { getImageUrl } from './assetUrls.js'
 
 function getHumanReadableElapsed(targetDateString = '2018-04-12T00:00:00') {
     const start = new Date(targetDateString);
@@ -25,21 +26,6 @@ function getHumanReadableElapsed(targetDateString = '2018-04-12T00:00:00') {
     if (days > 0) parts.push(`${days} ${days === 1 ? 'day' : 'days'}`);
 
     return parts.length > 0 ? `${parts.join(', ')} ago` : 'Today';
-}
-
-const assetFiles = import.meta.glob('../{audio,images}/**/*', {
-    eager: true,
-    import: 'default',
-    query: '?url',
-})
-
-function getImageUrl(filename) {
-    const path = `../images/${filename}`
-    const url = assetFiles[path]
-    if (typeof url !== 'string') {
-        throw new Error(`Image file not found: ${path}`)
-    }
-    return url
 }
 
 export default function AboutMe() {
