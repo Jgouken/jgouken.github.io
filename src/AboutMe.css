@@ -1,0 +1,38 @@
+h1 {
+    color: #FF4100;
+}
+
+.about-me {
+    padding: 1rem;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.75) 40%, rgba(0, 0, 0, 1)), url(../images/JgoDevBanner.png);
+    background-size: cover;
+}
+
+.split-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    color: white;
+    font-size: larger;
+    padding: 2rem;
+    line-height: 2;
+}
+
+.text-content,
+.image-content {
+    flex: 1;
+    color: white;
+    white-space: pre-line;
+}
+
+.image-content img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 768px) {
+  .split-section {
+    flex-direction: column;
+  }
+}

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import './App.css'
 import Music from './Music.jsx'
 import arrowImage from '../images/arrow.png'
+import AboutMe from './AboutMe.jsx'
 
 function getGreeting() {
   const hour = new Date().getHours()
@@ -153,9 +154,9 @@ function App() {
               textAlign: 'center',
               pointerEvents: 'none',
               fontFamily: 'Pixel-Font',
-              color: 'white',
-              fontSize: '1.25rem',
+              fontSize: '3rem',
               marginTop: '0.5rem',
+              color: '#FF5200'
             }}
           >
             {getGreeting()}
@@ -178,15 +179,16 @@ function App() {
         <div className="groundLine2" id="groundLine2"></div>
       </div>
 
-      <div className="full-width-tabs">
-        <div className="tabs-grid">
-          <a className="tab" href="#musicPortfolio">About Me</a>
-          <a className="tab" href="#musicPortfolio">Resume</a>
-          <a className="tab" href="#musicPortfolio">Projects</a>
-        </div>
-      </div>
-
       <div className="fullbody">
+        <div className="full-width-tabs">
+          <div className="tabs-grid">
+            <a className="tab" href="#musicPortfolio">About Me</a>
+            <a className="tab" href="#musicPortfolio">Resume</a>
+            <a className="tab" href="#musicPortfolio">Projects</a>
+          </div>
+        </div>
+
+        <AboutMe />
         <Music />
       </div>
     </>

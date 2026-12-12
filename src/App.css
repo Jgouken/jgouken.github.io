@@ -68,11 +68,6 @@ html {
     transition: transform .25s ease;
 }
 
-.fullName:active {
-    transform: translateX(-50%) scale(0.95) rotate(2deg);
-    transition: transform .125s ease;
-}
-
 .tapScreen {
     position: absolute;
     text-align: center;
@@ -102,15 +97,14 @@ html {
 }
 
 .full-width-tabs {
-    position: sticky;
     width: 100%;
     display: flex;
     justify-content: center;
     z-index: 10;
-    position: absolute;
     top: 0vh;
     left: 0;
     width: 100%;
+    
 }
 
 .tabs-grid {
@@ -118,13 +112,13 @@ html {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     align-items: center;
+    
 }
 
 .tab {
     appearance: none;
     -webkit-appearance: none;
     background: transparent;
-    border-top: 10px solid rgba(255, 255, 255, 0.08);
     color: #cccccc;
     padding: 1rem;
     cursor: pointer;
@@ -135,6 +129,7 @@ html {
     transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
     text-decoration: none;
     font-family: 'Pixel-Font';
+    border: 6px solid rgba(255, 255, 255, 0);
     transition: all 0.25s ease-in-out;
 }
 
@@ -142,6 +137,7 @@ html {
     transform: translateY(-2px);
     background: rgba(255, 255, 255, 0.1);
     box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+    border: 6px solid rgba(255, 255, 255, 0.08);
     color: #fff;
 }
 
