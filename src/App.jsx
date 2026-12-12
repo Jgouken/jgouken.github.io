@@ -18,25 +18,42 @@ function App() {
   useEffect(() => {
     let i = 1
     const intervals = []
+    const animationIntervals = new Map()
+    const fadeIntervals = new Map()
+
+    const clearArrowInterval = (intervalMap, arrow) => {
+      const interval = intervalMap.get(arrow)
+      if (interval !== undefined) {
+        window.clearInterval(interval)
+        intervalMap.delete(arrow)
+      }
+    }
 
     const launchArrow = (clickX, clickY, bottomY) => {
-      const oldArrowIndex = i > 10 ? i - 10 : i + 10
-      const oldArrow = document.getElementById(`arrow${oldArrowIndex}`)
-
-      if (oldArrow) {
-        let oldOpacity = 1
-        const fadeInterval = window.setInterval(() => {
-          oldOpacity -= 0.02
-          oldArrow.style.opacity = Math.max(0, oldOpacity)
-          if (oldOpacity <= 0) window.clearInterval(fadeInterval)
-        }, 10)
-        intervals.push(fadeInterval)
-      }
-
       const ground = document.getElementById('groundbg')
       const playArea = document.getElementById('playArea')
       const arrow = document.getElementById(`arrow${i}`)
       if (!ground || !playArea || !arrow) return
+
+      clearArrowInterval(animationIntervals, arrow)
+      clearArrowInterval(fadeIntervals, arrow)
+
+      const oldArrowIndex = i > 10 ? i - 10 : i + 10
+      const oldArrow = document.getElementById(`arrow${oldArrowIndex}`)
+      if (oldArrow) {
+        clearArrowInterval(fadeIntervals, oldArrow)
+        let oldOpacity = 1
+        const fadeInterval = window.setInterval(() => {
+          oldOpacity -= 0.02
+          oldArrow.style.opacity = Math.max(0, oldOpacity)
+          if (oldOpacity <= 0) {
+            window.clearInterval(fadeInterval)
+            if (fadeIntervals.get(oldArrow) === fadeInterval) fadeIntervals.delete(oldArrow)
+          }
+        }, 10)
+        fadeIntervals.set(oldArrow, fadeInterval)
+        intervals.push(fadeInterval)
+      }
 
       arrow.style.width = '10vw'
       const playAreaRect = playArea.getBoundingClientRect()
@@ -45,9 +62,17 @@ function App() {
       const arrowHeight = arrow.offsetHeight
       const targetX = clickX - playAreaRect.left
       const targetY = clickY - playAreaRect.top
-      const startX = targetX + (Math.random() * 100) - (Math.random() * 100)
-      const startY = -100
       const groundY = groundRect.top - playAreaRect.top
+      const horizontalSpread = playAreaRect.width * 0.2
+      const arrowRadius = Math.hypot(arrowWidth, arrowHeight) / 2
+      const startX = Math.min(
+        Math.max(
+          targetX + (Math.random() * 2 - 1) * horizontalSpread,
+          arrowWidth / 2,
+        ),
+        playAreaRect.width - arrowWidth / 2,
+      )
+      const startY = -arrowRadius - 1
       const endY = Math.max(
         bottomY !== undefined ? bottomY - playAreaRect.top : groundY,
         targetY,
@@ -95,10 +120,12 @@ function App() {
 
         if (step >= steps) {
           window.clearInterval(landInterval)
+          if (animationIntervals.get(arrow) === landInterval) animationIntervals.delete(arrow)
           arrow.style.left = `${endX - arrowWidth / 2}px`
           arrow.style.top = `${endY - arrowHeight / 2}px`
         }
       }, 10)
+      animationIntervals.set(arrow, landInterval)
       intervals.push(landInterval)
       i = i >= 20 ? 1 : i + 1
     }
