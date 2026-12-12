@@ -34,21 +34,27 @@ function App() {
       }
 
       const ground = document.getElementById('groundbg')
+      const playArea = document.getElementById('playArea')
       const arrow = document.getElementById(`arrow${i}`)
-      if (!ground || !arrow) return
+      if (!ground || !playArea || !arrow) return
 
-      const startX = clickX + (Math.random() * 100) - (Math.random() * 100)
-      const startY = -100
-      const throughX = clickX - 80
-      const throughY = clickY
+      arrow.style.width = '10vw'
+      const playAreaRect = playArea.getBoundingClientRect()
       const groundRect = ground.getBoundingClientRect()
-      const arrowWidth = arrow.offsetWidth || 0
-      const endY = bottomY !== undefined
-        ? bottomY
-        : groundRect.top + window.scrollY - (arrowWidth / 2.2)
+      const arrowWidth = arrow.offsetWidth
+      const arrowHeight = arrow.offsetHeight
+      const targetX = clickX - playAreaRect.left
+      const targetY = clickY - playAreaRect.top
+      const startX = targetX + (Math.random() * 100) - (Math.random() * 100)
+      const startY = -100
+      const groundY = groundRect.top - playAreaRect.top
+      const endY = Math.max(
+        bottomY !== undefined ? bottomY - playAreaRect.top : groundY,
+        targetY,
+      )
 
-      const dx = throughX - startX
-      const dy = throughY - startY
+      const dx = targetX - startX
+      const dy = targetY - startY
       const distance = Math.sqrt(dx * dx + dy * dy)
       if (distance === 0) return
 
@@ -59,30 +65,38 @@ function App() {
       const endX = startX + totalDx
 
       const speed = Math.random() * 5 + 5
-      const totalDistance = Math.sqrt((endX - startX) ** 2 + (endY - startY) ** 2)
-      const steps = Math.ceil(totalDistance / speed)
+      const targetSteps = Math.ceil(distance / speed)
+      const remainingDistance = Math.sqrt((endX - targetX) ** 2 + (endY - targetY) ** 2)
+      const remainingSteps = Math.ceil(remainingDistance / speed)
+      const steps = targetSteps + remainingSteps
       let step = 0
 
-      arrow.style.left = `${startX}px`
-      arrow.style.top = `${startY}px`
+      arrow.style.left = `${startX - arrowWidth / 2}px`
+      arrow.style.top = `${startY - arrowHeight / 2}px`
       arrow.style.opacity = '1'
-      arrow.style.width = '10vw'
       arrow.style.zIndex = '1'
 
       const landInterval = window.setInterval(() => {
         step += 1
-        const x = startX + ((endX - startX) * step / steps)
-        const y = startY + ((endY - startY) * step / steps)
+        const isBeforeTarget = step <= targetSteps
+        const segmentStep = isBeforeTarget ? step : step - targetSteps
+        const segmentSteps = isBeforeTarget ? targetSteps : remainingSteps
+        const segmentStartX = isBeforeTarget ? startX : targetX
+        const segmentStartY = isBeforeTarget ? startY : targetY
+        const segmentEndX = isBeforeTarget ? targetX : endX
+        const segmentEndY = isBeforeTarget ? targetY : endY
+        const centerX = segmentStartX + ((segmentEndX - segmentStartX) * segmentStep / segmentSteps)
+        const centerY = segmentStartY + ((segmentEndY - segmentStartY) * segmentStep / segmentSteps)
         const angle = Math.atan2(endY - startY, endX - startX) * (180 / Math.PI)
 
-        arrow.style.left = `${x}px`
-        arrow.style.top = `${y}px`
+        arrow.style.left = `${centerX - arrowWidth / 2}px`
+        arrow.style.top = `${centerY - arrowHeight / 2}px`
         arrow.style.transform = `rotate(${angle}deg)`
 
         if (step >= steps) {
           window.clearInterval(landInterval)
-          arrow.style.left = `${endX}px`
-          arrow.style.top = `${endY}px`
+          arrow.style.left = `${endX - arrowWidth / 2}px`
+          arrow.style.top = `${endY - arrowHeight / 2}px`
         }
       }, 10)
       intervals.push(landInterval)
