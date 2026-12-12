@@ -208,16 +208,18 @@ function App() {
             {getGreeting()}
           </div>
         </div>
-        {Array.from({ length: 20 }, (_, index) => (
-          <img
-            className="arrow"
-            id={`arrow${index + 1}`}
-            src={arrowImage}
-            alt=""
-            key={index}
-            draggable="false"
-          />
-        ))}
+        <div className="arrowLayer">
+          {Array.from({ length: 20 }, (_, index) => (
+            <img
+              className="arrow"
+              id={`arrow${index + 1}`}
+              src={arrowImage}
+              alt=""
+              key={index}
+              draggable="false"
+            />
+          ))}
+        </div>
       </div>
 
       <div className="groundbg" id="groundbg">

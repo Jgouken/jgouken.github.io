@@ -9,6 +9,13 @@
     user-select: none;
 }
 
+.arrowLayer {
+    position: absolute;
+    inset: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
 .groundLine {
     position: absolute;
     top: 0;
