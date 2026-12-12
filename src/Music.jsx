@@ -9,7 +9,7 @@ const musicTracks = [
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('splintered.mp3'),
         bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
-        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3bg.png')}")`
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3.png')}")`
     },
     {
         title: 'TBG Future',
@@ -17,7 +17,7 @@ const musicTracks = [
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('TBG Future.mp3'),
         bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
-        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3bg.png')}")`
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3.png')}")`
     },
     {
         title: 'TBG OST',
@@ -25,7 +25,7 @@ const musicTracks = [
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('TBG OST.mp3'),
         bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
-        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3bg.png')}")`
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3.png')}")`
     },
     {
         title: 'Triage Reborn',
@@ -33,7 +33,7 @@ const musicTracks = [
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('Triage Reborn.mp3'),
         bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
-        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3bg.png')}")`
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3.png')}")`
     },
     {
         title: 'Wii Sports Announcer Remix',
@@ -41,7 +41,7 @@ const musicTracks = [
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('WiiSports.mp3'),
         bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
-        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3bg.png')}")`
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3.png')}")`
     },
 ]
 
@@ -84,6 +84,10 @@ export default function Music() {
         if (!context) return undefined
 
         let animationFrame
+        let timeArray = new Uint8Array(0)
+        let easedArray = new Float32Array(0)
+        let hasWaveformData = false
+        let previousFrameTime = performance.now()
         const resizeCanvas = () => {
             const ratio = window.devicePixelRatio || 1
             canvas.width = canvas.clientWidth * ratio
@@ -92,26 +96,55 @@ export default function Music() {
         }
 
         const draw = () => {
+            const frameTime = performance.now()
+            const frameDuration = Math.min(frameTime - previousFrameTime, 50)
+            previousFrameTime = frameTime
+            const easing = 1 - Math.exp(-frameDuration / 70)
             const width = canvas.clientWidth
             const height = canvas.clientHeight
             context.clearRect(0, 0, width, height)
 
             const analyser = analyserRef.current
             if (analyser) {
-                const timeArray = new Uint8Array(analyser.fftSize)
+                if (timeArray.length !== analyser.fftSize) {
+                    timeArray = new Uint8Array(analyser.fftSize)
+                    easedArray = new Float32Array(analyser.fftSize)
+                    hasWaveformData = false
+                }
                 analyser.getByteTimeDomainData(timeArray)
+                for (let index = 0; index < timeArray.length; index += 1) {
+                    const sample = timeArray[index]
+                    easedArray[index] = hasWaveformData
+                        ? easedArray[index] + (sample - easedArray[index]) * easing
+                        : sample
+                }
+                hasWaveformData = true
+
                 context.lineWidth = 2
+                context.lineJoin = 'round'
+                context.lineCap = 'round'
                 context.strokeStyle = 'rgba(255,150,80,0.75)'
                 context.beginPath()
                 const slice = width / timeArray.length
 
-                for (let index = 0; index < timeArray.length; index += 1) {
+                const getY = (index) =>
+                    height * 0.5 + (easedArray[index] / 255 - 0.5) * height * 0.65
+
+                context.moveTo(0, getY(0))
+
+                for (let index = 1; index < timeArray.length - 1; index += 1) {
                     const x = index * slice
-                    const y = height * 0.5 + (timeArray[index] / 255 - 0.5) * height * 0.65
-                    if (index === 0) context.moveTo(x, y)
-                    else context.lineTo(x, y)
+                    const nextX = (index + 1) * slice
+
+                    context.quadraticCurveTo(
+                        x,
+                        getY(index),
+                        (x + nextX) / 2,
+                        (getY(index) + getY(index + 1)) / 2,
+                    )
                 }
 
+                context.lineTo(width, getY(timeArray.length - 1))
                 context.stroke()
             }
 
@@ -148,7 +181,7 @@ export default function Music() {
             const audioContext = new AudioContextConstructor()
             const source = audioContext.createMediaElementSource(audio)
             const analyser = audioContext.createAnalyser()
-            analyser.fftSize = 2048
+            analyser.fftSize = 1024
             source.connect(analyser)
             analyser.connect(audioContext.destination)
             audioContextRef.current = audioContext
@@ -264,7 +297,6 @@ export default function Music() {
                 id="musicPortfolio"
                 style={{ backgroundImage: track.bg }}
             >
-                <canvas ref={canvasRef} id="oscilloscopeCanvas" className="oscilloscope"></canvas>
                 <div className="portfolio-overlay">
                     <div
                         className="description"
@@ -288,6 +320,7 @@ export default function Music() {
                     </div>
                     <div className="portfolio-carousel">
                         <div className="carousel-card" style={{ backgroundImage: track.fg }}>
+                            <canvas ref={canvasRef} id="oscilloscopeCanvas" className="oscilloscope"></canvas>
                             <h3 id="trackTitle">{track.title}</h3>
                             <p className="track-badge">{track.artist}</p>
                             <p id="trackDesc">{track.desc}</p>

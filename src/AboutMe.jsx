@@ -32,7 +32,7 @@ export default function AboutMe() {
     const elapsedTime = getHumanReadableElapsed('2018-04-12T00:00:00');
 
     return (
-        <div className='about-me'>
+        <div className='about-me' id='aboutMe'>
             <div className="split-section">
                 <div className="text-content">
                     <h1>Hi, I'm Jgouken!</h1>

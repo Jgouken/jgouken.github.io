@@ -24,7 +24,7 @@
 .oscilloscope {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
@@ -34,7 +34,7 @@
 .portfolio-overlay {
     position: relative;
     z-index: 2;
-    width: min(1100px, 94vw);
+    width: 100%;
     padding: 2rem;
     display: grid;
     gap: 1.5rem;
@@ -46,6 +46,9 @@
 }
 
 .carousel-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     flex: 1 1 320px;
     min-width: 260px;
     padding: 5rem;
@@ -60,6 +63,11 @@
     align-items: center;
     justify-content: center;
     box-shadow: 0 8px 18px rgb(0, 0, 0);
+}
+
+.carousel-card > :not(.oscilloscope) {
+    position: relative;
+    z-index: 1;
 }
 
 .carousel-card h3,
@@ -141,6 +149,7 @@
     padding-bottom: 12px;
     scrollbar-width: thin;
     scrollbar-color: #555 #181818;
+    padding: 2rem;
 }
 
 .media-select::-webkit-scrollbar {
@@ -173,6 +182,13 @@
     cursor: pointer;
     user-select: none;
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    transition: all .25s;
+}
+
+.music-option:hover {
+    box-shadow: 0 8px 18px rgba(255, 255, 255, 0.4);
+    transform: translateY(-8px);
+    transition: all .25s;
 }
 
 @media (max-width: 720px) {

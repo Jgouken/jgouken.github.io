@@ -1,18 +1,3 @@
-@font-face {
-    font-family: 'Pixel-Font';
-    src: url('https://jgouken.github.io/PRToolVersionCheck/RD%20Pixel%20Font/rhythm-doctor-pixel-font.otf.woff2') format('woff2');
-}
-
-html {
-    background-color: black;
-    overflow-x: hidden;
-}
-
-.text {
-    font-family: 'Pixel-Font';
-    z-index: 1;
-}
-
 .headerBack {
     position: absolute;
     width: 100vw;
