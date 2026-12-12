@@ -69,7 +69,7 @@ export default function AboutMe() {
                 </div>
 
                 <div className="image-content">
-                    <img src={getImageUrl('JgoDevLogo.png')} />
+                    <img src={getImageUrl('JgoDevLogoTP.png')} />
                 </div>
             </div>
         </div>

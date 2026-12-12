@@ -8,39 +8,39 @@ const musicTracks = [
         artist: 'Jgouken',
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('splintered.mp3'),
-        bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
-        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3.png')}")`
+        bg: `linear-gradient(180deg, rgba(12,14,30,0), rgba(12,14,30,0)), url("${getImageUrl('rhythmdoctor.png')}")`,
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgouken.png')}")`
     },
     {
         title: 'TBG Future',
-        artist: 'Jgouken',
+        artist: 'JgoDev',
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('TBG Future.mp3'),
-        bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
-        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3.png')}")`
+        bg: `linear-gradient(180deg, rgba(12,14,30,0), rgba(12,14,30,0)), url("${getImageUrl('JgoDevBanner.png')}")`,
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('JgoDevLogo.png')}")`
     },
     {
         title: 'TBG OST',
-        artist: 'Jgouken',
+        artist: 'JgoDev',
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('TBG OST.mp3'),
-        bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
-        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3.png')}")`
+        bg: `linear-gradient(180deg, rgba(12,14,30,0), rgba(12,14,30,0)), url("${getImageUrl('JgoDevBanner.png')}")`,
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('JgoDevLogo.png')}")`
     },
     {
         title: 'Triage Reborn',
-        artist: 'Jgouken',
+        artist: 'JgoDev',
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('Triage Reborn.mp3'),
-        bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
-        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3.png')}")`
+        bg: `linear-gradient(180deg, rgba(12,14,30,0), rgba(12,14,30,0)), url("${getImageUrl('JgoDevBanner.png')}")`,
+        fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('JgoDevLogo.png')}")`
     },
     {
         title: 'Wii Sports Announcer Remix',
-        artist: 'Jgouken',
+        artist: 'Jgmp3',
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('WiiSports.mp3'),
-        bg: `linear-gradient(180deg, rgba(12,14,30,0.9), rgba(12,14,30,0.45)), url("${getImageUrl('jgmp3bg.png')}")`,
+        bg: `linear-gradient(180deg, rgba(12,14,30,0), rgba(12,14,30,0)), url("${getImageUrl('jgmp3bg.png')}")`,
         fg: `linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("${getImageUrl('jgmp3.png')}")`
     },
 ]
@@ -97,7 +97,7 @@ export default function Music() {
 
         const draw = () => {
             const frameTime = performance.now()
-            const frameDuration = Math.min(frameTime - previousFrameTime, 50)
+            const frameDuration = Math.min(frameTime - previousFrameTime, 60)
             previousFrameTime = frameTime
             const easing = 1 - Math.exp(-frameDuration / 70)
             const width = canvas.clientWidth
@@ -128,7 +128,7 @@ export default function Music() {
                 const slice = width / timeArray.length
 
                 const getY = (index) =>
-                    height * 0.5 + (easedArray[index] / 255 - 0.5) * height * 0.65
+                    height * 0.85 + (easedArray[index] / 255 - 0.5) * height * 0.65
 
                 context.moveTo(0, getY(0))
 

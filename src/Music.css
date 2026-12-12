@@ -62,7 +62,13 @@
     text-align: center;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 8px 18px rgb(0, 0, 0);
+    box-shadow: 0 8px 18px rgba(255, 255, 255, 0.199);
+    transition: all .3s;
+}
+
+.carousel-card:hover {
+    box-shadow: 0 8px 18px rgba(255, 255, 255, 0.438);
+    transition: all .3s;
 }
 
 .carousel-card > :not(.oscilloscope) {
@@ -104,6 +110,12 @@
     transition: all 1s ease;
     position: relative;
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    transition: all .3s;
+}
+
+.music-player-bar:hover {
+    box-shadow: 0 8px 18px #ff3c002a;
+    transition: all .3s;
 }
 
 .play-pause {
@@ -132,6 +144,7 @@
     background: linear-gradient(90deg, rgb(255, 119, 119) 0%, rgb(255, 60, 0) 0%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.15) 100%);
     outline: none;
     cursor: pointer;
+    transition: all .3s ease-in-out
 }
 
 .seek-bar::-webkit-slider-thumb {
@@ -139,6 +152,7 @@
     width: 1rem;
     height: 1rem;
     cursor: pointer;
+    transition: all .3s ease-in-out
 }
 
 .media-select {
@@ -189,6 +203,7 @@
     box-shadow: 0 8px 18px rgba(255, 255, 255, 0.4);
     transform: translateY(-8px);
     transition: all .25s;
+    scale: 1.1;
 }
 
 @media (max-width: 720px) {
