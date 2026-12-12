@@ -27,6 +27,21 @@ function getHumanReadableElapsed(targetDateString = '2018-04-12T00:00:00') {
     return parts.length > 0 ? `${parts.join(', ')} ago` : 'Today';
 }
 
+const assetFiles = import.meta.glob('../{audio,images}/**/*', {
+    eager: true,
+    import: 'default',
+    query: '?url',
+})
+
+function getImageUrl(filename) {
+    const path = `../images/${filename}`
+    const url = assetFiles[path]
+    if (typeof url !== 'string') {
+        throw new Error(`Image file not found: ${path}`)
+    }
+    return url
+}
+
 export default function AboutMe() {
     const elapsedTime = getHumanReadableElapsed('2018-04-12T00:00:00');
 
@@ -68,7 +83,7 @@ export default function AboutMe() {
                 </div>
 
                 <div className="image-content">
-                    <img src="images/JgoDevLogo.png" />
+                    <img src={getImageUrl('JgoDevLogo.png')} />
                 </div>
             </div>
         </div>
