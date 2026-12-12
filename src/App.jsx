@@ -61,10 +61,16 @@ function App() {
       const arrowWidth = arrow.offsetWidth
       const arrowHeight = arrow.offsetHeight
       const targetX = clickX - playAreaRect.left
-      const targetY = clickY - playAreaRect.top
       const groundY = groundRect.top - playAreaRect.top
+      const clickedTargetY = clickY - playAreaRect.top
       const horizontalSpread = playAreaRect.width * 0.2
       const arrowRadius = Math.hypot(arrowWidth, arrowHeight) / 2
+      const endY = bottomY === undefined
+        ? groundY
+        : bottomY - playAreaRect.top - arrowRadius
+      const targetY = bottomY === undefined
+        ? Math.min(clickedTargetY, groundY)
+        : Math.min(clickedTargetY, endY)
       const startX = Math.min(
         Math.max(
           targetX + (Math.random() * 2 - 1) * horizontalSpread,
@@ -73,10 +79,6 @@ function App() {
         playAreaRect.width - arrowWidth / 2,
       )
       const startY = -arrowRadius - 1
-      const endY = Math.max(
-        bottomY !== undefined ? bottomY - playAreaRect.top : groundY,
-        targetY,
-      )
 
       const dx = targetX - startX
       const dy = targetY - startY
@@ -149,10 +151,13 @@ function App() {
     }
 
     const rainInterval = window.setInterval(() => {
+      const pageContent = document.querySelector('.fullbody')
+      if (!pageContent) return
+      const pageBottom = pageContent.getBoundingClientRect().bottom
       launchArrow(
         Math.random() * window.innerWidth,
         Math.random() * 700,
-        window.innerHeight,
+        pageBottom,
       )
       const previousIndex = i === 1 ? 20 : i - 1
       const arrow = document.getElementById(`arrow${previousIndex}`)
