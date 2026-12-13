@@ -3,6 +3,8 @@ h1 {
 }
 
 .about-me {
+    box-sizing: border-box;
+    min-width: 0;
     padding: 1rem;
     background: linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.75) 40%, rgba(0, 0, 0, 1)), url(../images/JgoDevBanner.png);
     background-size: cover;
@@ -11,12 +13,29 @@ h1 {
 .text-content,
 .image-content {
     flex: 1;
+    min-width: 0;
     color: white;
     white-space: pre-line;
+    overflow-wrap: anywhere;
 }
 
 .image-content img {
     width: 100%;
+    max-width: 100%;
     height: auto;
     display: block;
+}
+
+@media (max-width: 768px) {
+    .about-me {
+        padding: 0.75rem;
+    }
+
+    .about-me .split-section {
+        padding: 0.75rem;
+    }
+
+    .about-me h1 {
+        font-size: clamp(1.5rem, 7vw, 2.25rem);
+    }
 }

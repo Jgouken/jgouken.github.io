@@ -201,7 +201,7 @@ function App() {
               textAlign: 'center',
               pointerEvents: 'none',
               fontFamily: 'Pixel-Font',
-              fontSize: '3rem',
+              fontSize: 'clamp(1.25rem, 5vw, 3rem)',
               marginTop: '0.5rem',
               color: '#FF5200'
             }}

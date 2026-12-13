@@ -34,7 +34,9 @@
 .portfolio-overlay {
     position: relative;
     z-index: 2;
+    box-sizing: border-box;
     width: 100%;
+    min-width: 0;
     padding: 2rem;
     display: grid;
     gap: 1.5rem;
@@ -43,6 +45,38 @@
 .portfolio-carousel {
     display: flex;
     justify-content: center;
+}
+
+.music-layout {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "tracks"
+        "feature"
+        "text";
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    color: white;
+    font-size: larger;
+    line-height: 2;
+}
+
+.music-layout > * {
+    min-width: 0;
+}
+
+.music-layout > .media-select {
+    grid-area: tracks;
+}
+
+.music-layout > .music-featured-track {
+    grid-area: feature;
+}
+
+.music-layout > .music-player-container {
+    grid-area: text;
 }
 
 .carousel-card {
@@ -64,6 +98,17 @@
     justify-content: center;
     box-shadow: 0 8px 18px rgba(255, 255, 255, 0.199);
     transition: all .3s;
+}
+
+.music-layout .carousel-card {
+    box-sizing: border-box;
+    flex-basis: 480px;
+    min-width: 420px;
+    height: clamp(24rem, 0vh, 40rem);
+}
+
+.music-layout .carousel-card h3 {
+    font-size: clamp(1.5rem, 5vh, 3.2rem);
 }
 
 .carousel-card:hover {
@@ -91,10 +136,6 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: rgb(255, 60, 0);
-}
-
-.music-player-container {
-    position: relative;
 }
 
 .music-player-bar {
@@ -157,6 +198,9 @@
 
 .media-select {
     display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
     scroll-snap-type: x mandatory;
     gap: 2rem;
     overflow-x: auto;
@@ -211,13 +255,72 @@
 }
 
 @media (max-width: 720px) {
-    .carousel-card h3 {
-        font-size: 2.5rem;
-    }
     .music-option {
         padding: 1rem;
         flex-basis: 9rem;
         width: 9rem;
         height: 9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio-overlay {
+        padding: 1rem;
+    }
+
+    .music-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "tracks"
+            "feature"
+            "text";
+        gap: 1.25rem;
+        padding: 1rem;
+        align-items: stretch;
+    }
+
+    .music-featured-track,
+    .music-featured-track .portfolio-carousel {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .music-featured-track .portfolio-carousel {
+        overflow-x: auto;
+        justify-content: flex-start;
+    }
+
+    .media-select {
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .music-player-bar {
+        box-sizing: border-box;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0.75rem;
+        padding: 0.75rem;
+    }
+
+    .seek-bar {
+        min-width: 0;
+    }
+
+    .player-time {
+        grid-column: 1 / -1;
+        width: auto;
+        min-width: 0;
+    }
+}
+
+@media (min-width: 1100px) {
+    .music-layout {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        grid-template-areas:
+            "tracks tracks"
+            "feature text";
+        gap: 2rem;
+        padding: 2rem;
     }
 }

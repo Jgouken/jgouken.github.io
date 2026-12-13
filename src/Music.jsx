@@ -307,22 +307,22 @@ export default function Music() {
                     >
                         How about a little music?
                     </div>
-                    <div className="split-section">
-                        <div>
-                            <div className="media-select" role="listbox" aria-label="Choose a song">
-                                {musicTracks.map((song, index) => (
-                                    <div
-                                        className="music-option"
-                                        key={song.src}
-                                        style={{ backgroundImage: song.fg }}
-                                        onClick={() => playIndex(index)}
-                                    >
-                                        {song.title}
-                                        <br />
-                                        <p className="track-badge">{song.artist}</p>
-                                    </div>
-                                ))}
-                            </div>
+                    <div className="music-layout">
+                        <div className="media-select" role="listbox" aria-label="Choose a song">
+                            {musicTracks.map((song, index) => (
+                                <div
+                                    className="music-option"
+                                    key={song.src}
+                                    style={{ backgroundImage: song.fg }}
+                                    onClick={() => playIndex(index)}
+                                >
+                                    {song.title}
+                                    <br />
+                                    <p className="track-badge">{song.artist}</p>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="music-featured-track">
                             <div className="portfolio-carousel">
                                 <div className="carousel-card" style={{ backgroundImage: track.fg }}>
                                     <canvas ref={canvasRef} id="oscilloscopeCanvas" className="oscilloscope"></canvas>
@@ -331,60 +331,62 @@ export default function Music() {
                                     <p id="trackDesc">{track.desc}</p>
                                 </div>
                             </div>
-                            <div className="music-player-container">
-                                <div className={`music-player-bar${isPlaying ? ' playing' : ''}`} id="musicPlayerBar">
-                                    <button id="playPauseBtn" className="play-pause" onClick={togglePlay}>
-                                        {isPlaying ? 'Pause' : 'Play'}
-                                    </button>
-                                    <input
-                                        id="seekBar"
-                                        className="seek-bar"
-                                        type="range"
-                                        min="0"
-                                        max="100"
-                                        value={seekValue}
-                                        step="0.1"
-                                        aria-label="Seek track"
-                                        onInput={handleSeekInput}
-                                        onChange={handleSeekChange}
-                                        style={{
-                                            backgroundImage: `linear-gradient(90deg, rgb(255, 51, 0), rgb(255, 136, 0) ${seekValue}%, rgba(255,255,255,0.15) ${seekValue}%, rgba(255,255,255,0.15) 100%)`,
-                                        }}
-                                    />
-                                    <div className="player-time" id="playerTime">
-                                        {formatTime(currentTime)} / {formatTime(duration)}
-                                    </div>
+                            <div className={`music-player-bar${isPlaying ? ' playing' : ''}`} id="musicPlayerBar">
+                                <button id="playPauseBtn" className="play-pause" onClick={togglePlay}>
+                                    {isPlaying ? 'Pause' : 'Play'}
+                                </button>
+                                <input
+                                    id="seekBar"
+                                    className="seek-bar"
+                                    type="range"
+                                    min="0"
+                                    max="100"
+                                    value={seekValue}
+                                    step="0.1"
+                                    aria-label="Seek track"
+                                    onInput={handleSeekInput}
+                                    onChange={handleSeekChange}
+                                    style={{
+                                        backgroundImage: `linear-gradient(90deg, rgb(255, 51, 0), rgb(255, 136, 0) ${seekValue}%, rgba(255,255,255,0.15) ${seekValue}%, rgba(255,255,255,0.15) 100%)`,
+                                    }}
+                                />
+                                <div className="player-time" id="playerTime">
+                                    {formatTime(currentTime)} / {formatTime(duration)}
                                 </div>
-                                {playbackError && <p role="status">{playbackError}</p>}
+                            </div>
+                            {playbackError && <p role="status">{playbackError}</p>}
+                        </div>
+                        <div className="music-player-container">
+                            <div className="text-content">
+                                <h1>I make music!</h1>
+                                <p>It was a boring <span style={{ color: '#fbff00', fontWeight: 'bold' }}>
+                                    Summer of 2023
+                                </span>, a friend of mine and I created our first ever "song" we called "<a target='_blank' href='https://www.beepbox.co/#9n31s7k9l00e0vt2ma7g0vj0dr3i0o441T0v0u11f0qg01d04w1h0E0T0v0u10f0qg01d04w2h0E0T1v1u17f0q00d03A1F0B0Q200ePb793E3617628637T2v1u15f10w4qw02d03w0E0b4yp4hkh78yc01Ah5h4sy8M0alBpm8g00O-QQd5oxO-QlpOcz8OclpNlE8Osz8NlD018Pd3cQ4h9Tu3cPd7xCpgp2ftGttE_iE2ElE1QmEKyWbGZtQfR-bMqZFRSzQgmE_G23W23Z7-E_WfZFROYvWoLWqqkOYQQQRsLbsZNVHEemVLCGJeKQuGFh_QvXFROYug0INp0gtRBlBcOZlUkPHPk9RWo05cL0lXh_tlV8KldnB2VdRuibBTlV8KcF2CgpwKpCpAi6cp2Cfx3rCXKYQbz0bgCibBjlVgKjtnAyVtRuibBPtVgKndTx58pKXKlpClCidCzXEzFAzFAzFAzFAzFAzFAzFChQOhQOhQOhQOhOoF7j970y4tcOfdT_8WXKOeKXIzHKX8WXKOeKXIzHKX8WXKV7ntShRTtAttTp7ntShT-4ahRTtAs2a6ahRTtZ12Q2Q2S2IOYFyQObj8JioHCnKO0mGG5GGxrcYlXbXFjMJTvUIyAnIgJNwcb2bUwbgbgb8yQyQ2Q2QyQyQ2Q2QyMUIyb8yQyX0J0J0JwJ8J0J0J8J8J0J0J8JwJoI6bkb8-sDxyeKHIzHGX8WWKOeY8gczGGH8V48wi8WXK-21kQuDAyVeibAV8KjAyVSibAUf8oHClpna2VKibAV8KjAyVeibAV8KjCmpmnlBsEbAV8KjAyVeibAV8KrAyVepoDzZjxCAzVUnkYAn9OhsD95OsAncOhsDfLOIKHaITE_kHCZ7UCRPubZlhPq_d55CYnVEPq_91W2oDmgBq3DrVSpfpsN6ez75HKX5HKX5HKX50FB0wJ0JoJ8J0J0J8J8J0J0J8J8J0J0J8J8KwbgbibibgbgbibiaDL49pXOkauZVa6tHTki11Q2KXM2DcPqXLdFEN0Ck35I5F5OIAmEmAnaOhqxqhsGza5G5Vj95G5F5OIAmEmAnaOhqxqhsGzsXJ-KXPWsPdHKYShXUJoJ9jgbibiaDL44eFCeEgN2HMgtgAvw6bkbikQ2QyQBd0J8J9yQyQy-W4t17ghQ4t17ghQ4t17EkkkkkkkkkkkkktXKW1ntU1jCpJtTCw0' style={{ color: '#00ff95', fontWeight: 'bold' }}>
+                                        Oven-Baked Ashes
+                                    </a>".</p>
+                                <ul>
+                                    <li>
+                                        I use <span style={{ color: '#ff9900' }}>FL Studio</span> as my primary DAW.
+                                    </li>
+                                    <li>
+                                        Historically, I've used <span style={{ color: '#ae00ff' }}>BeepBox</span> and <span style={{ color: '#ea00ff' }}>UltraBox</span> as my music making machines.
+                                    </li>
+                                </ul>
+
+                                I often do in game-like retro EDM house or whatever music across my <span style={{ color: '#FF0033' }}>YouTube</span> channels:
+                                <ul>
+                                    <li>
+                                        <a style={{ color: '#FF4100' }} href='https://youtube.com/@jgouken' target="_blank">Jgouken</a>, typically for remixes of already-made songs/samples.
+                                    </li>
+                                    <li>
+                                        <a style={{ color: '#E44FFF' }} href='https://youtube.com/@jgmp3' target="_blank">Jgmp3</a>, still a more professional outlet for my released music.
+                                    </li>
+                                    <li>
+                                        <a style={{ color: '#006eff' }} href='https://youtube.com/@jgodev' target="_blank">JgoDev</a>. Though I don't release music under this name, this denotes music within my games.
+                                    </li>
+                                </ul>
                             </div>
                         </div>
-                        <div><div className="text-content">
-                            <h1>Hi, I'm Jgouken!</h1>
-                            <p>I'm an undergraduate Software Engineering B.S. major graduating <span style={{ color: '#00c3ff', fontWeight: 'bold' }}>
-                                May 2030
-                            </span>.</p>
-                            <ul>
-                                <li>
-                                    I use <span style={{ color: '#006eff' }}>Visual Studio Code</span>  as my primary IDE.
-                                </li>
-                                <li>
-                                    <span style={{ color: '#ff8c00' }}>Orange</span> is my color of choice. 🧡
-                                </li>
-                            </ul>
-
-                            I run 3 handles (currently <span style={{ color: '#FF0033' }}>YouTube</span> channels):
-                            <ul>
-                                <li>
-                                    My own, <a style={{ color: '#FF4100' }} href='https://youtube.com/@jgouken' target="_blank">Jgouken</a>, for varied content, projects, levels, and some music.
-                                </li>
-                                <li>
-                                    <a style={{ color: '#E44FFF' }} href='https://youtube.com/@jgmp3' target="_blank">Jgmp3</a>, a more professional outlet for my released music.
-                                </li>
-                                <li>
-                                    <a style={{ color: '#006eff' }} href='https://youtube.com/@jgodev' target="_blank">JgoDev</a>, a devlog channel for my programming projects/games.
-                                </li>
-                            </ul>
-                        </div></div>
                     </div>
                 </div>
                 <audio
