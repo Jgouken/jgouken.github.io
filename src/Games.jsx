@@ -34,7 +34,7 @@ const playables = [
 export default function Games() {
     return (
         <>
-            <div
+            <div id='games'
                 className="description"
                 style={{ fontSize: '1.5rem', fontWeight: 'bold', textAlign: 'center', marginBottom: 0 }}
             >

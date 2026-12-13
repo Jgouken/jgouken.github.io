@@ -232,8 +232,9 @@ function App() {
         <div className="full-width-tabs">
           <div className="tabs-grid">
             <a className="tab" href="#aboutMe">About Me</a>
-            <a className="tab" href="#music">Resume</a>
-            <a className="tab" href="#music">Projects</a>
+            <a className="tab" href="#music">Music</a>
+            <a className="tab" href="#games">Games</a>
+            <a className="tab" href="#experience">Experience</a>
           </div>
         </div>
 
