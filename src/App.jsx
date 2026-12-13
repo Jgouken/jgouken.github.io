@@ -3,6 +3,7 @@ import './App.css'
 import Music from './Music.jsx'
 import arrowImage from '../images/arrow.png'
 import AboutMe from './AboutMe.jsx'
+import Games from './Games.jsx'
 
 function getGreeting() {
   const hour = new Date().getHours()
@@ -231,13 +232,14 @@ function App() {
         <div className="full-width-tabs">
           <div className="tabs-grid">
             <a className="tab" href="#aboutMe">About Me</a>
-            <a className="tab" href="#musicPortfolio">Resume</a>
-            <a className="tab" href="#musicPortfolio">Projects</a>
+            <a className="tab" href="#music">Resume</a>
+            <a className="tab" href="#music">Projects</a>
           </div>
         </div>
 
         <AboutMe />
         <Music />
+        <Games />
       </div>
     </>
   )

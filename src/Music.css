@@ -183,17 +183,21 @@
 }
 
 .music-option {
+    box-sizing: border-box;
     padding: 2rem;
     aspect-ratio: 1 / 1;
     font-family: 'Pixel-Font';
-    width: 7rem;
-    flex-shrink: 0;
+    flex: 0 0 11rem;
+    width: 11rem;
+    height: 11rem;
+    align-self: flex-start;
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
     text-align: center;
-    align-content: center;
+    align-content: end;
     cursor: pointer;
+    line-height: 1.5;
     user-select: none;
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
     transition: all .25s;
@@ -212,5 +216,8 @@
     }
     .music-option {
         padding: 1rem;
+        flex-basis: 9rem;
+        width: 9rem;
+        height: 9rem;
     }
 }

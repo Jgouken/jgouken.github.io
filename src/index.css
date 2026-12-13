@@ -13,3 +13,19 @@ html {
     font-family: 'Pixel-Font';
     z-index: 1;
 }
+
+.split-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    color: white;
+    font-size: larger;
+    padding: 2rem;
+    line-height: 2;
+}
+
+@media (max-width: 768px) {
+  .split-section {
+    flex-direction: column;
+  }
+}
