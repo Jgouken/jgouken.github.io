@@ -157,6 +157,45 @@
     box-sizing: border-box;
 }
 
+.bio-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 4px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    line-height: 1.55;
+    white-space: normal;
+}
+
+.bio-card.text-content,
+.bio-card .text-content {
+    line-height: inherit;
+    white-space: normal;
+}
+
+.bio-card h1 {
+    margin: 0 0 0.75rem;
+    color: rgb(255, 136, 0);
+    font-family: 'Pixel-Font';
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.25;
+}
+
+.bio-card p {
+    margin: 0 0 0.75rem;
+}
+
+.bio-card ul {
+    margin: 0.5rem 0 0.75rem;
+    padding-left: 1.25rem;
+}
+
+.bio-card li + li {
+    margin-top: 0.25rem;
+}
+
 .vw5 {
     font-size: 5vw;
 

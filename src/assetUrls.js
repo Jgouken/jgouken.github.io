@@ -1,4 +1,4 @@
-const assetFiles = import.meta.glob('../{audio,images}/**/*', {
+const assetFiles = import.meta.glob(['../{audio,images}/**/*', '!../audio/**/*.wav'], {
     eager: true,
     import: 'default',
     query: '?url',

@@ -34,7 +34,7 @@ export default function AboutMe() {
     return (
         <div className='about-me' id='aboutMe'>
             <div className="split-section">
-                <div className="text-content">
+                <div className="text-content bio-card">
                     <h1>Hi, I'm Jgouken!</h1>
                     <p>I'm an undergraduate Software Engineering B.S. major graduating <span style={{ color: '#00c3ff', fontWeight: 'bold' }}>
                         May 2030
