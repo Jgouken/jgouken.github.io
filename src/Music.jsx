@@ -414,80 +414,80 @@ export default function Music() {
                                     <p id="trackDesc">{track.desc}</p>
                                 </div>
                             </div>
-                            <div className={`music-player-bar${isPlaying ? ' playing' : ''}`} id="musicPlayerBar">
-                                <button id="playPauseBtn" className="play-pause" onClick={togglePlay}>
-                                    {isPlaying || (isSeeking && wasPlayingBeforeSeek) ? 'Pause' : 'Play'}
-                                </button>
-                                <input
-                                    id="seekBar"
-                                    className="seek-bar"
-                                    type="range"
-                                    min="0"
-                                    max="100"
-                                    value={seekValue}
-                                    step="0.1"
-                                    aria-label="Seek track"
-                                    onInput={handleSeekInput}
-                                    onChange={handleSeekChange}
-                                    onPointerDown={() => setIsSeeking(true)}
-                                    onPointerUp={() => setIsSeeking(false)}
-                                    onPointerCancel={() => setIsSeeking(false)}
-                                    style={{
-                                        backgroundImage: `linear-gradient(90deg, rgb(255, 51, 0), rgb(255, 136, 0) ${seekValue}%, rgba(255,255,255,0.15) ${seekValue}%, rgba(255,255,255,0.15) 100%)`,
-                                    }}
-                                />
-                                <div className="player-time" id="playerTime">
-                                    {formatTime(currentTime)} / {formatTime(duration)}
-                                </div>
-                                <div className="volume-control">
-                                    <button
-                                        className="volume-button"
-                                        type="button"
-                                        aria-label={isMuted ? 'Unmute' : 'Mute'}
-                                        aria-pressed={isMuted}
-                                        onClick={toggleMute}
+                            {playbackError && <p role="status">{playbackError}</p>}
+                        </div>
+                        <div className={`music-player-bar${isPlaying ? ' playing' : ''}`} id="musicPlayerBar">
+                            <button id="playPauseBtn" className="play-pause" onClick={togglePlay}>
+                                {isPlaying || (isSeeking && wasPlayingBeforeSeek) ? 'Pause' : 'Play'}
+                            </button>
+                            <input
+                                id="seekBar"
+                                className="seek-bar"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value={seekValue}
+                                step="0.1"
+                                aria-label="Seek track"
+                                onInput={handleSeekInput}
+                                onChange={handleSeekChange}
+                                onPointerDown={() => setIsSeeking(true)}
+                                onPointerUp={() => setIsSeeking(false)}
+                                onPointerCancel={() => setIsSeeking(false)}
+                                style={{
+                                    backgroundImage: `linear-gradient(90deg, rgb(255, 51, 0), rgb(255, 136, 0) ${seekValue}%, rgba(255,255,255,0.15) ${seekValue}%, rgba(255,255,255,0.15) 100%)`,
+                                }}
+                            />
+                            <div className="player-time" id="playerTime">
+                                {formatTime(currentTime)} / {formatTime(duration)}
+                            </div>
+                            <div className="volume-control">
+                                <button
+                                    className="volume-button"
+                                    type="button"
+                                    aria-label={isMuted ? 'Unmute' : 'Mute'}
+                                    aria-pressed={isMuted}
+                                    onClick={toggleMute}
+                                >
+                                    <svg
+                                        viewBox="0 0 12 12"
+                                        shapeRendering="crispEdges"
+                                        className="w-6 h-6"
+                                        aria-hidden="true"
                                     >
-                                        <svg
-                                            viewBox="0 0 12 12"
-                                            shapeRendering="crispEdges"
-                                            className="w-6 h-6"
-                                            aria-hidden="true"
-                                        >
+                                        <path
+                                            d="M1 4h2v1h1V4h1V3h1V2h1v8H6V9H5V8H4V7H3v1H1V4Z"
+                                            fill="currentColor"
+                                        />
+
+                                        {isMuted ? (
                                             <path
-                                                d="M1 4h2v1h1V4h1V3h1V2h1v8H6V9H5V8H4V7H3v1H1V4Z"
+                                                d="M8 4h1v1h1V4h1v1h-1v2h1v1h-1V7H9v1H8V7h1V5H8V4Z"
                                                 fill="currentColor"
                                             />
-
-                                            {isMuted ? (
-                                                <path
-                                                    d="M8 4h1v1h1V4h1v1h-1v2h1v1h-1V7H9v1H8V7h1V5H8V4Z"
-                                                    fill="currentColor"
-                                                />
-                                            ) : (
-                                                <>
-                                                    <path d="M8 4h1v4H8V4Z" fill="currentColor" />
-                                                    <path d="M10 2h1v8h-1V2Z" fill="currentColor" />
-                                                </>
-                                            )}
-                                        </svg>
-                                    </button>
-                                    <input
-                                        className="volume-slider"
-                                        type="range"
-                                        min="0"
-                                        max="1"
-                                        step="0.01"
-                                        value={isMuted ? 0 : volume}
-                                        aria-label="Volume"
-                                        aria-valuetext={isMuted ? 'Muted' : `${Math.round(volume * 100)}%`}
-                                        onInput={handleVolumeInput}
-                                        style={{
-                                            backgroundImage: `linear-gradient(90deg, rgb(255, 51, 0), rgb(255, 136, 0) ${isMuted ? 0 : volume * 100}%, rgba(255,255,255,0.15) ${isMuted ? 0 : volume * 100}%, rgba(255,255,255,0.15) 100%)`,
-                                        }}
-                                    />
-                                </div>
+                                        ) : (
+                                            <>
+                                                <path d="M8 4h1v4H8V4Z" fill="currentColor" />
+                                                <path d="M10 2h1v8h-1V2Z" fill="currentColor" />
+                                            </>
+                                        )}
+                                    </svg>
+                                </button>
+                                <input
+                                    className="volume-slider"
+                                    type="range"
+                                    min="0"
+                                    max="1"
+                                    step="0.01"
+                                    value={isMuted ? 0 : volume}
+                                    aria-label="Volume"
+                                    aria-valuetext={isMuted ? 'Muted' : `${Math.round(volume * 100)}%`}
+                                    onInput={handleVolumeInput}
+                                    style={{
+                                        backgroundImage: `linear-gradient(90deg, rgb(255, 51, 0), rgb(255, 136, 0) ${isMuted ? 0 : volume * 100}%, rgba(255,255,255,0.15) ${isMuted ? 0 : volume * 100}%, rgba(255,255,255,0.15) 100%)`,
+                                    }}
+                                />
                             </div>
-                            {playbackError && <p role="status">{playbackError}</p>}
                         </div>
                         <div className="music-player-container bio-card">
                             <div className="text-content">

@@ -8,7 +8,7 @@
     align-items: center;
     justify-content: center;
     color: white;
-    overflow: hidden;
+    overflow: clip;
     transition: all 1s ease;
 }
 
@@ -174,22 +174,28 @@
 }
 
 .music-player-bar {
-    margin: 0 auto;
     box-sizing: border-box;
     display: grid;
     width: 100%;
+    grid-column: 1 / -1; /* Spans all columns of .fullbody */
+    align-self: start;   /* Prevents grid from stretching its height */
+    
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     grid-template-areas: "play seek time volume";
     align-items: center;
-    justify-items: center;
-    justify-content: center;
     gap: 1rem;
-    padding: 0.9rem 1rem;
-    background: rgba(0, 0, 0, 0.603);
-    position: relative;
+    padding: 0.9rem 1.5rem;
+    background: rgba(0, 0, 0, 0.85);
+    
+    position: sticky;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
     transition: border-color .3s ease, box-shadow .3s ease;
 }
+
 
 .play-pause {
     grid-area: play;
