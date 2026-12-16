@@ -5,7 +5,9 @@ import arrowImage from '../images/arrow.png'
 import AboutMe from './AboutMe.jsx'
 import Games from './Games.jsx'
 import { getImageUrl } from './assetUrls.js'
+
 const now = new Date();
+var tapHappenOnce = false
 
 function getGreeting() {
   const year = now.getFullYear();
@@ -61,6 +63,7 @@ function getGroundURL() {
 
 function App() {
   const tapScreenRef = useRef(null)
+  const scrollMoreRef = useRef(null)
 
   useEffect(() => {
     let i = 1
@@ -185,15 +188,37 @@ function App() {
       launchArrow(event.clientX, event.clientY)
 
       const tapScreen = tapScreenRef.current
-      if (!tapScreen) return
-      tapScreen.style.opacity = '0.5'
+      const scrollMore = scrollMoreRef.current
+
+      if (!tapScreen || !scrollMore || tapHappenOnce) return
+      tapHappenOnce = true;
+
       let opacity = 0.5
       const fadeInterval = window.setInterval(() => {
         opacity -= 0.01
         tapScreen.style.opacity = String(Math.max(0, opacity))
-        if (opacity <= 0) {
+        if (opacity <= 0 && scrollMore.style.opacity < 0.5) {
           window.clearInterval(fadeInterval)
           tapScreen.style.display = 'none'
+          scrollMore.style.display = ''
+
+          const fadeInInterval = window.setInterval(() => {
+            opacity += 0.01
+            scrollMore.style.opacity = String(Math.max(0, opacity))
+            if (opacity >= 0.5) {
+              window.clearInterval(fadeInInterval)
+              setTimeout(() => {
+                const fadeOutInterval = window.setInterval(() => {
+                  opacity -= 0.01
+                  scrollMore.style.opacity = String(Math.max(0, opacity))
+                  if (opacity <= 0) {
+                    window.clearInterval(fadeOutInterval)
+                  }
+                }, 10)
+              }, 5000)
+            }
+          }, 10)
+          intervals.push(fadeInterval)
         }
       }, 10)
       intervals.push(fadeInterval)
@@ -265,6 +290,9 @@ function App() {
       <div className="headerBack" id="playArea">
         <div className="tapScreen" id="tapScreen" ref={tapScreenRef} style={{ opacity: 0.5 }}>
           TAP/CLICK THE SCREEN
+        </div>
+        <div className="scrollMore" id="scrollMore" ref={scrollMoreRef} style={{ opacity: 0 }}>
+          SCROLL DOWN
         </div>
         <div className="fullName" id="fullName">
           JGOUKEN

@@ -58,7 +58,7 @@
     transition: transform .25s ease;
 }
 
-.tapScreen {
+.tapScreen, .scrollMore {
     position: absolute;
     text-align: center;
     top: 10vh;
