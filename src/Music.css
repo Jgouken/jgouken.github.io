@@ -177,21 +177,20 @@
     box-sizing: border-box;
     display: grid;
     width: 100%;
-    grid-column: 1 / -1; /* Spans all columns of .fullbody */
-    align-self: start;   /* Prevents grid from stretching its height */
-    
+    grid-column: 1 / -1;
+    align-self: start;
+
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     grid-template-areas: "play seek time volume";
     align-items: center;
     gap: 1rem;
     padding: 0.9rem 1.5rem;
     background: rgba(0, 0, 0, 0.85);
-    
-    position: sticky;
+
     top: 0;
     bottom: 0;
     z-index: 100;
-    
+
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
     transition: border-color .3s ease, box-shadow .3s ease;
 }
@@ -283,7 +282,6 @@
     appearance: none;
     width: 0.5rem;
     height: 0.85rem;
-    border-radius: 0;
     border: 1.5px solid white;
     background: rgb(0, 0, 0);
 }
@@ -291,7 +289,6 @@
 .volume-slider::-moz-range-thumb {
     width: 0.5rem;
     height: 0.85rem;
-    border-radius: 0;
     border: 2px solid white;
     background: #FF4100;
 }
@@ -381,12 +378,10 @@
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.15) 0%,
-        rgba(0, 0, 0, 0.35) 45%,
-        rgba(0, 0, 0, 0.72) 100%
-    );
+    background: linear-gradient(180deg,
+            rgba(0, 0, 0, 0.15) 0%,
+            rgba(0, 0, 0, 0.35) 45%,
+            rgba(0, 0, 0, 0.72) 100%);
     pointer-events: none;
     transition: all .3s ease-in-out;
 }
@@ -422,12 +417,18 @@
 }
 
 .music-option:hover,
-.music-option:focus-visible,
+.music-option:focus-visible {
+    border-color: #ffffff;
+    box-shadow: 0 8px 18px rgba(255, 255, 255, 0.575);
+    transition: all .3s ease-in-out;
+}
+
 .music-option.selected,
 .music-option:active {
     border-color: #FF4100;
-    box-shadow: 0 0 0 2px rgba(255, 136, 0, 0.3), 0 8px 18px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 18px #ff400057;
     transition: all .3s ease-in-out;
+    animation: bob 3s ease-in-out infinite;
 }
 
 .music-option:hover,
@@ -445,6 +446,18 @@
 .music-option:active {
     transform: translateY(-1px);
     transition: all .3s ease-in-out;
+}
+
+@keyframes bob {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
 }
 
 @media (max-width: 720px) {
@@ -490,6 +503,7 @@
     }
 
     .music-player-bar {
+        position: sticky;
         box-sizing: border-box;
         grid-template-columns: auto minmax(0, 1fr) auto;
         gap: 0.75rem;

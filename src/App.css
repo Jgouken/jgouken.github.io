@@ -23,7 +23,6 @@
     left: 0;
     height: 1vh;
     z-index: 3;
-    background-color: rgb(26, 156, 0);
     overflow-x: hidden;
     user-select: none;
 }
@@ -37,7 +36,6 @@
     left: 0;
     z-index: 1;
     text-align: center;
-    background: url(../images/ground.png);
     overflow-x: hidden;
     user-select: none;
 }
@@ -163,7 +161,6 @@
     min-width: 0;
     padding: clamp(1rem, 2vw, 1.5rem);
     background: rgba(0, 0, 0, 0.45);
-    border-radius: 4px;
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
     line-height: 1.55;
     white-space: normal;
@@ -195,6 +192,25 @@
 .bio-card li + li {
     margin-top: 0.25rem;
 }
+
+.snowflake {
+  position: fixed;
+  top: -50px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
+
 
 .vw5 {
     font-size: 5vw;

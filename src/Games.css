@@ -1,29 +1,123 @@
 .game-option {
+    position: relative;
+    isolation: isolate;
     box-sizing: border-box;
-    padding: 2rem;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    align-items: end;
+    gap: 0.5rem;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    min-height: 0;
+    padding: 1rem;
     aspect-ratio: 2 / 3;
     font-family: 'Pixel-Font';
     flex: 0 0 11rem;
-    width: 11rem;
-    height: 16.5rem;
+    border: 2px solid transparent;
     align-self: flex-start;
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
     text-align: center;
-    align-content: end;
     color: white;
+    line-height: 1.25;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.95), -1px -1px 0 rgba(0, 0, 0, 0.75);
     cursor: pointer;
     user-select: none;
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
-    transition: all .25s;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: all .3s ease-in-out;
+    scroll-snap-align: start;
 }
 
-.game-option:hover {
-    box-shadow: 0 8px 18px rgba(255, 255, 255, 0.4);
+.game-option::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg,
+            rgba(0, 0, 0, 0.15) 0%,
+            rgba(0, 0, 0, 0.35) 45%,
+            rgba(0, 0, 0, 0.72) 100%);
+    pointer-events: none;
+    transition: all .3s ease-in-out;
+}
+
+.game-option-title,
+.game-option .track-badge {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    transition: all .3s ease-in-out;
+}
+
+.game-option-title {
+    display: -webkit-box;
+    align-self: end;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+}
+
+.game-option .track-badge {
+    width: 100%;
+    margin: 0;
+    color: #FF4100;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: all .3s ease-in-out;
+}
+
+.game-option:hover,
+.game-option:focus-visible {
+    border-color: #ffffff;
+    box-shadow: 0 8px 18px rgba(255, 255, 255, 0.575);
+    transition: all .3s ease-in-out;
+}
+
+.game-option.selected,
+.game-option:active {
+    border-color: #FF4100;
+    box-shadow: 0 8px 18px #ff400057;
+    transition: all .3s ease-in-out;
+    animation: bob 3s ease-in-out infinite;
+}
+
+.game-option:hover,
+.game-option:focus-visible {
     transform: translateY(-8px);
-    transition: all .25s;
-    scale: 1.1;
+    scale: 1.05;
+    transition: all .3s ease-in-out;
+}
+
+.game-option:focus-visible {
+    outline-color: #FF4100;
+    transition: all .3s ease-in-out;
+}
+
+.game-option:active {
+    transform: translateY(-1px);
+    transition: all .3s ease-in-out;
+}
+
+@keyframes bob {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
 }
 
 @media (max-width: 720px) {

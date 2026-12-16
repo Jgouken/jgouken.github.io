@@ -282,7 +282,9 @@ export default function Music() {
         setPlaybackError('')
     }
 
-    const playIndex = (songIndex) => selectTrack(songIndex, true)
+    const playIndex = (songIndex) => {
+        selectTrack(songIndex, true)
+    }
 
     const changeTrack = (offset, autoPlay = !audioRef.current?.paused) => {
         const nextIndex = (currentIndex + offset + musicTracks.length) % musicTracks.length

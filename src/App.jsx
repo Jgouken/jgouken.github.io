@@ -4,13 +4,59 @@ import Music from './Music.jsx'
 import arrowImage from '../images/arrow.png'
 import AboutMe from './AboutMe.jsx'
 import Games from './Games.jsx'
+import { getImageUrl } from './assetUrls.js'
+const now = new Date();
 
 function getGreeting() {
-  const hour = new Date().getHours()
-  if (hour >= 0 && hour < 6) return 'GET SOME SLEEP!'
-  if (hour < 12) return 'GOOD MORNING!'
-  if (hour < 18) return 'GOOD AFTERNOON!'
-  return 'GOOD EVENING!'
+  const year = now.getFullYear();
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
+  const dayOfWeek = now.getDay();
+  const hour = now.getHours();
+
+  const isNthWeekday = (m, weekday, n) =>
+    month === m && dayOfWeek === weekday && Math.ceil(day / 7) === n;
+
+  const isLastWeekday = (m, weekday) =>
+    month === m && dayOfWeek === weekday && day + 7 > new Date(year, m, 0).getDate();
+
+  if (month == 1 && day == 1) return 'HAPPY NEW YEAR!!';
+  if (month == 2 && day == 2) return 'HAPPY GROUNDHOG DAY!!';
+  if (month == 2 && day == 14) return "HAPPY VALENTINE'S DAY!!";
+  if (month == 3 && day == 17) return "HAPPY ST. PATRICK'S DAY!!";
+  if (month == 4 && day == 1) return "HAPPY APRIL FOOLS' DAY!!";
+  if (month == 4 && day == 22) return 'HAPPY EARTH DAY!!';
+  if (month == 5 && day == 5) return 'HAPPY CINCO DE MAYO!!';
+  if (month == 6 && day == 19) return 'HAPPY JUNETEENTH!!';
+  if (month == 7 && day == 4) return 'HAPPY 4TH OF JULY!!';
+  if (month == 10 && day == 31) return 'HAPPY HALLOWEEN!!';
+  if (month == 11 && day == 11) return 'HAPPY VETERANS DAY!!';
+  if (month == 12 && day == 24) return 'MERRY CHRISTMAS EVE!!';
+  if (month == 12 && day == 25) return 'MERRY CHRISTMAS!!';
+  if (month == 12 && day == 31) return "HAPPY NEW YEAR'S EVE!!";
+
+  if (isNthWeekday(1, 1, 3)) return 'HAPPY MLK JR. DAY!!';
+  if (isNthWeekday(2, 1, 3)) return "HAPPY PRESIDENTS' DAY!!";
+  if (isNthWeekday(5, 0, 2)) return "HAPPY MOTHER'S DAY!!";
+  if (isLastWeekday(5, 1)) return 'HAPPY MEMORIAL DAY!!';
+  if (isNthWeekday(6, 0, 3)) return "HAPPY FATHER'S DAY!!";
+  if (isNthWeekday(9, 1, 1)) return 'HAPPY LABOR DAY!!';
+  if (isNthWeekday(10, 1, 2)) return "HAPPY INDIGENOUS PEOPLES' DAY!!";
+  if (isNthWeekday(11, 4, 4)) return 'HAPPY THANKSGIVING!!';
+
+  if (hour >= 0 && hour < 6) return 'GET SOME SLEEP!';
+  if (hour < 12) return 'GOOD MORNING!';
+  if (hour < 18) return 'GOOD AFTERNOON!';
+  return 'GOOD EVENING!';
+}
+
+
+function getGroundURL() {
+  let currentMonth = now.getMonth() + 1
+
+  if (currentMonth == 12) {
+    return getImageUrl('groundice.png');
+  } else return getImageUrl('ground.png');
 }
 
 function App() {
@@ -22,6 +68,9 @@ function App() {
     const animationIntervals = new Map()
     const fadeIntervals = new Map()
 
+    const ground = document.getElementById('groundbg')
+    ground.style.background = `url('${getGroundURL()}')`
+
     const clearArrowInterval = (intervalMap, arrow) => {
       const interval = intervalMap.get(arrow)
       if (interval !== undefined) {
@@ -31,7 +80,6 @@ function App() {
     }
 
     const launchArrow = (clickX, clickY, bottomY) => {
-      const ground = document.getElementById('groundbg')
       const playArea = document.getElementById('playArea')
       const arrow = document.getElementById(`arrow${i}`)
       if (!ground || !playArea || !arrow) return
@@ -174,6 +222,35 @@ function App() {
       if (name) name.style.opacity = String(Math.max(0, 1 - window.scrollY / (window.innerHeight / 1.75)))
     }, 10)
 
+    function startSnow() {
+      if (document.querySelector('.snowflake')) return;
+
+      const snowflakeCount = 35;
+
+      for (let i = 0; i < snowflakeCount; i++) {
+        const flake = document.createElement('img');
+        flake.src = getImageUrl('snowflake.png');
+        flake.alt = '';
+        flake.className = 'snowflake';
+
+        const size = Math.random() * 16 + 10;
+        const duration = Math.random() * 6 + 6;
+        const delay = Math.random() * -12;
+
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.width = `${size}px`;
+        flake.style.opacity = Math.random() * 0.6 + 0.4;
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `${delay}s`;
+
+        document.body.appendChild(flake);
+      }
+    }
+
+    if (new Date().getMonth() + 1 === 12) {
+      startSnow();
+    }
+
     intervals.push(rainInterval, nameInterval)
     document.addEventListener('click', handleClick)
 
@@ -223,10 +300,7 @@ function App() {
         </div>
       </div>
 
-      <div className="groundbg" id="groundbg">
-        <div className="groundLine" id="groundLine"></div>
-        <div className="groundLine2" id="groundLine2"></div>
-      </div>
+      <div className="groundbg" id="groundbg"></div>
 
       <div className="fullbody">
         <div className="full-width-tabs">
