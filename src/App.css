@@ -194,15 +194,15 @@
 }
 
 .snowflake {
-  position: fixed;
+  position: absolute;
   top: -50px;
   pointer-events: none;
   user-select: none;
   z-index: 0;
-  animation: fall linear infinite;
+  animation: snowfall linear infinite;
 }
 
-@keyframes fall {
+@keyframes snowfall {
   0% {
     transform: translateY(-50px) rotate(0deg);
   }
