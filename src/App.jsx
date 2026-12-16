@@ -247,7 +247,7 @@ function App() {
       }
     }
 
-    if (new Date().getMonth() + 1 === 12) {
+    if (now.getMonth() + 1 === 12) {
       startSnow();
     }
 
