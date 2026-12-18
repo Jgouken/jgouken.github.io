@@ -8,7 +8,7 @@ const foregroundGradient = `linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0
 const playables = [
     {
         title: 'Text-Based-Game',
-        artists: ['JgoDev', 'SavorySam'],
+        artists: ['JgoDev', 'SavorySam'].join(', '),
         desc: 'A textured, lo-fi beat for the opening track.',
         src: 'https://jgouken.github.io/text-based-game',
         bg: `${backgroundGradient}, url("${getImageUrl('rhythmdoctor.png')}")`,
@@ -16,7 +16,7 @@ const playables = [
     },
     {
         title: 'OFFSET',
-        artists: ['JgoDev', 'LeenyRGB'],
+        artists: ['JgoDev', 'LeenyRGB'].join(', '),
         desc: 'A textured, lo-fi beat for the opening track.',
         src: 'https://jgouken.github.io/OFFSET',
         bg: `${backgroundGradient}, url("${getImageUrl('rhythmdoctor.png')}")`,
@@ -24,7 +24,7 @@ const playables = [
     },
     {
         title: 'BOGFUL',
-        artists: ['JgoDev'],
+        artists: 'JgoDev',
         desc: 'A textured, lo-fi beat for the opening track.',
         src: 'https://jgouken.github.io/OFFSET',
         bg: `${backgroundGradient}, url("${getImageUrl('rhythmdoctor.png')}")`,
@@ -320,7 +320,7 @@ export default function Games() {
                         >
                             {game.title}
                             <br />
-                            <p className="track-badge">{game.artists.join(', ')}</p>
+                            <p className="track-badge">{game.artist}</p>
                         </div>
                     ))}
                 </div>
@@ -343,32 +343,40 @@ export default function Games() {
                 <div className="music-player-container bio-card">
                     <div className="text-content">
                         <h1>I make games too!</h1>
-                        <p>Lorem Ipsum, amirite? It was a boring <span style={{ color: '#fbff00', fontWeight: 'bold' }}>
-                            Summer of 2023
-                        </span>, a friend of mine and I created our first ever "song" we called "<a target='_blank' href='https://www.beepbox.co/#9n31s7k9l00e0vt2ma7g0vj0dr3i0o441T0v0u11f0qg01d04w1h0E0T0v0u10f0qg01d04w2h0E0T1v1u17f0q00d03A1F0B0Q200ePb793E3617628637T2v1u15f10w4qw02d03w0E0b4yp4hkh78yc01Ah5h4sy8M0alBpm8g00O-QQd5oxO-QlpOcz8OclpNlE8Osz8NlD018Pd3cQ4h9Tu3cPd7xCpgp2ftGttE_iE2ElE1QmEKyWbGZtQfR-bMqZFRSzQgmE_G23W23Z7-E_WfZFROYvWoLWqqkOYQQQRsLbsZNVHEemVLCGJeKQuGFh_QvXFROYug0INp0gtRBlBcOZlUkPHPk9RWo05cL0lXh_tlV8KldnB2VdRuibBTlV8KcF2CgpwKpCpAi6cp2Cfx3rCXKYQbz0bgCibBjlVgKjtnAyVtRuibBPtVgKndTx58pKXKlpClCidCzXEzFAzFAzFAzFAzFAzFAzFChQOhQOhQOhQOhOoF7j970y4tcOfdT_8WXKOeKXIzHKX8WXKOeKXIzHKX8WXKV7ntShRTtAttTp7ntShT-4ahRTtAs2a6ahRTtZ12Q2Q2S2IOYFyQObj8JioHCnKO0mGG5GGxrcYlXbXFjMJTvUIyAnIgJNwcb2bUwbgbgb8yQyQ2Q2QyQyQ2Q2QyMUIyb8yQyX0J0J0JwJ8J0J0J8J8J0J0J8JwJoI6bkb8-sDxyeKHIzHGX8WWKOeY8gczGGH8V48wi8WXK-21kQuDAyVeibAV8KjAyVSibAUf8oHClpna2VKibAV8KjAyVeibAV8KjCmpmnlBsEbAV8KjAyVeibAV8KrAyVepoDzZjxCAzVUnkYAn9OhsD95OsAncOhsDfLOIKHaITE_kHCZ7UCRPubZlhPq_d55CYnVEPq_91W2oDmgBq3DrVSpfpsN6ez75HKX5HKX5HKX50FB0wJ0JoJ8J0J0J8J8J0J0J8J8J0J0J8J8KwbgbibibgbgbibiaDL49pXOkauZVa6tHTki11Q2KXM2DcPqXLdFEN0Ck35I5F5OIAmEmAnaOhqxqhsGza5G5Vj95G5F5OIAmEmAnaOhqxqhsGzsXJ-KXPWsPdHKYShXUJoJ9jgbibiaDL44eFCeEgN2HMgtgAvw6bkbikQ2QyQBd0J8J9yQyQy-W4t17ghQ4t17ghQ4t17EkkkkkkkkkkkkktXKW1ntU1jCpJtTCw0' style={{ color: '#00ff95', fontWeight: 'bold' }}>
-                                Oven-Baked Ashes
-                            </a>". 3 years later and the quality has improved significantly. Check out any of the songs above to view it on the handy-dandy music player!</p>
+                        <p>Although I've dabbled in the <span style={{ fontWeight: 'bold', backgroundColor: 'white', color: 'black', padding: '5px', paddingBottom: '2px' }}>
+                            Unity
+                        </span> and <span style={{ fontWeight: 'bold', backgroundColor: 'white', color: 'black', padding: '5px', paddingBottom: '2px' }}>
+                                Unreal
+                            </span> game engines, my only completed projects are in the form of <span style={{ color: '#DD4B25', fontWeight: 'bold' }}>
+                                HTML
+                            </span>, <span style={{ color: '#254BDD', fontWeight: 'bold' }}>
+                                CSS
+                            </span>, and and <span style={{ color: '#EFD81D', fontWeight: 'bold' }}>
+                                JavaScript
+                            </span> projects.
+                        </p>
                         <ul>
                             <li>
-                                I use <span style={{ color: '#ff9900' }}>FL Studio</span> as my primary DAW.
+                                I use <span style={{ fontWeight: 'bold', backgroundColor: 'white', color: 'black', padding: '5px', paddingBottom: '2px' }}>
+                                    tldraw
+                                </span> as my primary digital whiteboard.
                             </li>
                             <li>
-                                Historically, I've used <span style={{ color: '#ae00ff' }}>BeepBox</span> and <span style={{ color: '#ea00ff' }}>UltraBox</span> as my music making machines.
+                                Historically, I've used <span style={{ color: '#FFDE39', fontWeight: 'bold' }}>
+                                    Miro
+                                </span> but I hit too many paywalls.
                             </li>
                         </ul>
 
-                        I often do in game-like retro EDM house or whatever music across my <span style={{ color: '#FF0033' }}>YouTube</span> channels:
-                        <ul>
-                            <li>
-                                <a style={{ color: '#FF4100' }} href='https://youtube.com/@jgouken' target="_blank">Jgouken</a>, typically for remixes of already-made songs/samples.
-                            </li>
-                            <li>
-                                <a style={{ color: '#E44FFF' }} href='https://youtube.com/@jgmp3' target="_blank">Jgmp3</a>, still a more professional outlet for my released music.
-                            </li>
-                            <li>
-                                <a style={{ color: '#006eff' }} href='https://youtube.com/@jgodev' target="_blank">JgoDev</a>. Though I don't release music under this name, this denotes music within my games.
-                            </li>
-                        </ul>
+                        <p>
+                            I make games of varying kinds, but stick to simple ones to dip my toes in the game development side of things.
+                        </p>
+
+
+                        <p>In the future, I log the creation of this content on <span style={{ color: '#FF0033' }}>
+                            YouTube
+                        </span> under <a style={{ color: '#006eff' }} href='https://youtube.com/@jgodev' target="_blank">JgoDev</a>.
+                        </p>
                     </div>
                 </div>
             </div>

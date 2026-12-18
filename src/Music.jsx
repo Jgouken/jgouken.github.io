@@ -64,7 +64,7 @@ const musicTracks = [
     },
     {
         title: 'Machines Create Machines',
-        artist: 'Jgouken',
+        artist: 'Jgouken, Espie',
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('Machines Create Machines.mp3'),
         bg: `${backgroundGradient}, url("${getImageUrl('rhythmdoctor.png')}")`,
@@ -80,7 +80,7 @@ const musicTracks = [
     },
     {
         title: 'Oven-Baked Ashes (Studio Edit)',
-        artist: 'Jgouken',
+        artist: 'Jgouken, Espie',
         desc: 'A textured, lo-fi beat for the opening track.',
         src: getAudioURL('Oven-Baked Ashes [Studio Edit].mp3'),
         bg: `${backgroundGradient}, url("${getImageUrl('rhythmdoctor.png')}")`,
